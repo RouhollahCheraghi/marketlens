@@ -76,8 +76,15 @@ function showAnswer(data) {
     const list = document.createElement("ol");
     data.sources.forEach(s => {
       const item = document.createElement("li");
-      item.textContent =
-        `${s.ticker} FY${s.year}, ${s.section} (similarity ${s.score})`;
+      if (s.kind === "numbers") {
+        item.textContent =
+          `Numbers: PostgreSQL, table financial_facts (${s.tickers.join(", ")})`;
+      } else {
+        const plural = s.count === 1 ? "passage" : "passages";
+        item.textContent =
+          `${s.ticker} FY${s.year}, ${s.section}: ${s.count} ${plural} ` +
+          `(best similarity ${s.score})`;
+      }
       list.appendChild(item);
     });
     sourcesBox.appendChild(title);
