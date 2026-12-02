@@ -4,4 +4,4 @@
 // On GitHub, the chatbot works only when this holds the https address of
 // a running tunnel, for example:
 //   window.MARKETLENS_API = "https://something.trycloudflare.com";
-window.MARKETLENS_API = "";
+window.MARKETLENS_API = "https://process-consideration-investigated-bass.trycloudflare.com";
