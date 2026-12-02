@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - MarketLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Market<span>Lens</span></div>
+      <nav>
+        <a href="index.html">Ask</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+    </header>
+
+    <h1>About <span>MarketLens</span></h1>
+    <p class="lead">
+      MarketLens turns the annual reports (Form 10-K) of seven big technology
+      companies into numbers you can chart and text you can question.
+    </p>
+
+    <div class="grid">
+      <div class="stat"><b>7</b><small>companies</small></div>
+      <div class="stat"><b>2018 - 2025</b><small>fiscal years</small></div>
+      <div class="stat"><b>56</b><small>10-K annual reports</small></div>
+      <div class="stat"><b>27,012</b><small>financial numbers (facts)</small></div>
+    </div>
+
+    <h2>What data is inside</h2>
+    <p>Everything comes from one public source: the
+      <b>SEC EDGAR</b> database of the U.S. Securities and Exchange Commission.
+      We use two kinds of data from it.</p>
+
+    <h3>1. Financial numbers</h3>
+    <p>Taken from the structured "company facts" files and stored in a PostgreSQL
+      database. Only annual (10-K) values in US dollars. For example:</p>
+    <ul>
+      <li>Revenue (sales), gross profit, operating income, net income</li>
+      <li>Diluted earnings per share (EPS) and research and development (R&amp;D) expense</li>
+      <li>Operating cash flow</li>
+      <li>Total assets, total liabilities and stockholders' equity</li>
+    </ul>
+
+    <h3>2. Report text</h3>
+    <p>Three sections of every 10-K, cut into short passages and stored in a
+      vector database (Chroma), so they can be searched by meaning:</p>
+    <table class="simple">
+      <tr><th>SECTION</th><th>WHAT IT CONTAINS</th></tr>
+      <tr><td>Item 1</td><td>Business: what the company does and sells</td></tr>
+      <tr><td>Item 1A</td><td>Risk Factors: what could go wrong</td></tr>
+      <tr><td>Item 7</td><td>Management's Discussion: why the numbers changed</td></tr>
+    </table>
+
+    <h2>The companies</h2>
+    <table class="simple">
+      <tr><th>TICKER</th><th>COMPANY</th></tr>
+      <tr><td>AAPL</td><td>Apple</td></tr>
+      <tr><td>MSFT</td><td>Microsoft</td></tr>
+      <tr><td>GOOGL</td><td>Alphabet (Google)</td></tr>
+      <tr><td>AMZN</td><td>Amazon</td></tr>
+      <tr><td>META</td><td>Meta Platforms</td></tr>
+      <tr><td>NVDA</td><td>Nvidia</td></tr>
+      <tr><td>TSLA</td><td>Tesla</td></tr>
+    </table>
+
+    <h2>The three pages</h2>
+    <ul>
+      <li><b>Ask</b>: type a question in plain English. The app finds the numbers and
+        report passages that match, and a language model writes the answer and shows its sources.</li>
+      <li><b>Dashboard</b>: charts that compare the seven companies year by year.</li>
+      <li><b>About</b>: this page.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <div class="note">
+      <b>Fiscal years differ.</b> "FY2024" means the fiscal year that ends in 2024.
+      Companies end their year in different months (for example Apple in September,
+      Microsoft in June, Nvidia in January), so the same label does not cover the
+      same calendar months for every company.
+    </div>
+    <div class="note">
+      <b>Small local model.</b> Answers are written by a small language model that runs
+      on this computer. It can make mistakes, so check the sources before you rely on a
+      number. This is not investment advice.
+    </div>
+
+  </div>
+</body>
+</html>

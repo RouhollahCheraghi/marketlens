@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - MarketLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page wide">
+    <header>
+      <div class="brand">Market<span>Lens</span></div>
+      <nav>
+        <a href="index.html">Ask</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <h1><span>Dashboard</span></h1>
+    <p class="lead">Compare the seven companies year by year, from their 10-K reports.</p>
+
+    <div class="controls">
+      <div class="control">
+        <div class="label">METRIC</div>
+        <select id="metric"></select>
+      </div>
+      <div class="control">
+        <div class="label">VIEW</div>
+        <div class="seg">
+          <button id="view-trend" class="active">Year by year</button>
+          <button id="view-year">Compare in one year</button>
+        </div>
+      </div>
+      <div class="control" id="year-control" hidden>
+        <div class="label">FISCAL YEAR</div>
+        <select id="year"></select>
+      </div>
+    </div>
+
+    <div class="label">COMPANIES (click to show or hide)</div>
+    <div class="chips" id="company-chips"></div>
+
+    <div class="card" style="margin-top: 16px;">
+      <div class="chart-title" id="chart-title">Loading...</div>
+      <div class="chart-sub" id="chart-sub"></div>
+      <div class="chart-box" id="chart-box"><canvas id="chart"></canvas></div>
+      <div id="dash-table" hidden></div>
+      <div class="toolbar"><button class="linkbtn" id="toggle-table">Show as table</button></div>
+      <div id="dash-note"></div>
+    </div>
+
+    <footer>
+      Source: SEC 10-K filings. "FY2024" means the fiscal year that ends in 2024; companies end
+      their year in different months (Apple in September, Microsoft in June, Nvidia in January).
+      A gap means the company did not report that number under the same name.
+    </footer>
+  </div>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

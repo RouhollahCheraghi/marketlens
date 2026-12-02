@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Market<span>Lens</span></div>
+      <nav>
+        <a href="index.html" class="active">Ask</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div id="status">Checking...</div>
+    </header>
+
+    <h1>Ask the <span>filings</span></h1>
+    <p class="lead">
+      Plain-English questions about the 10-K reports of Apple, Microsoft, Alphabet,
+      Amazon, Meta, Nvidia and Tesla, 2018 to 2025. Every answer shows where it came from.
+    </p>
+
+    <div class="note" id="offline-note" hidden>
+      <b>The assistant is offline right now.</b> The language model runs on a laptop,
+      not on a server, so it answers only during live sessions. The
+      <a href="dashboard.html" style="color:#d97757">Dashboard</a> and
+      <a href="about.html" style="color:#d97757">About</a> pages work normally.
+    </div>
+
+    <div class="card">
+      <textarea id="question"
+        placeholder="Why did Nvidia's revenue jump in 2024, and what could stop it?"></textarea>
+
+      <div class="label">COMPANY</div>
+      <div class="chips" id="companies">
+        <button class="chip active" data-ticker="">Any</button>
+        <button class="chip" data-ticker="AAPL">Apple</button>
+        <button class="chip" data-ticker="MSFT">Microsoft</button>
+        <button class="chip" data-ticker="GOOGL">Alphabet</button>
+        <button class="chip" data-ticker="AMZN">Amazon</button>
+        <button class="chip" data-ticker="META">Meta</button>
+        <button class="chip" data-ticker="NVDA">Nvidia</button>
+        <button class="chip" data-ticker="TSLA">Tesla</button>
+      </div>
+
+      <div class="label">FISCAL YEAR</div>
+      <div class="row">
+        <select id="year">
+          <option value="">Any year</option>
+          <option>2025</option><option>2024</option><option>2023</option>
+          <option>2022</option><option>2021</option><option>2020</option>
+          <option>2019</option><option>2018</option>
+        </select>
+        <div class="send-area">
+          <span>Ctrl + Enter</span>
+          <button id="send" title="Ask">&#8593;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="examples">
+      <button class="example" data-ticker="NVDA" data-year="2024"
+        data-q="Why did revenue jump in 2024?"><b>Nvidia</b>Why did revenue jump in 2024?</button>
+      <button class="example" data-ticker="TSLA" data-year=""
+        data-q="What are the main supply chain risks?"><b>Tesla</b>Main supply chain risks</button>
+      <button class="example" data-ticker="AAPL" data-year=""
+        data-q="How does Apple describe its business?"><b>Apple</b>How it describes its business</button>
+      <button class="example" data-ticker="AMZN" data-year=""
+        data-q="What drives operating income?"><b>Amazon</b>What drives operating income</button>
+    </div>
+
+    <div id="result" hidden>
+      <div id="answer"></div>
+      <div id="sources"></div>
+    </div>
+
+    <footer>
+      Answers are written by a small language model that runs on this computer, using text
+      from SEC 10-K filings. Check the sources before you rely on a number.
+      This is not investment advice.
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
